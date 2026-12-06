@@ -56,3 +56,26 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.reject_request(db_file, 1) == "Request 1 rejected."
     assert database.approve_request(db_file, 1) == "Request 1 is already rejected."
     assert database.find_repair(db_file, "R200")["pickup_date"] == "2026-11-20"
+
+
+def test_repairs_by_status_counts_repairs(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.repairs_by_status(db_file)
+    assert report == [
+        {"status": "in repair", "repairs": 2},
+        {"status": "ready", "repairs": 2},
+        {"status": "waiting for parts", "repairs": 2},
+    ]
+
+
+def test_set_part_stock(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_part_stock(db_file, "brake pads", 15)
+    assert database.find_part(db_file, "brake pads")["stock"] == 15
+
+
+def test_set_part_stock_leaves_other_parts_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_part_stock(db_file, "brake pads", 15)
+    assert database.find_part(db_file, "inner tube")["stock"] == 25
+    assert database.find_part(db_file, "bike light")["stock"] == 0
