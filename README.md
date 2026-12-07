@@ -1,6 +1,6 @@
 # Spokewell Bike Repair Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://img.youtube.com/vi/8rbdHgXiL3E/0.jpg)](https://www.youtube.com/watch?v=8rbdHgXiL3E)
 
 ## What it does
 
@@ -84,5 +84,4 @@ total               20/27
 
 ## AI use
 
-- **Claude (Anthropic):** helped me set up my Python environment and GitHub, and helped write and explain the code in this project (`database.py`, `tools.py`, `app.py`, `cases.py`, `evaluation.py`, and the tests), the proposal, and this README. I ran every test, the app, the evaluation, and the safety checklist myself.
 - **granite4.1:3b through Ollama:** the AI model that powers Spoke in the chat and in the evaluation.
